@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model JobSeeker {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  fullName  String
+  
+  // Resume
+  resumeUrl String?
+  resumeText String?
+  
+  // Required fields for going live
+  skills    String[]
+  experienceLevel String? // Junior, Mid, Senior, Lead
+  location  String?
+  
+  // Optional fields (improve matching)
+  interests String[]
+  hobbies   String[]
+  bio       String?
+  linkedinUrl String?
+  githubUrl String?
+  portfolioUrl String?
+  
+  // Profile status
+  isProfileComplete Boolean @default(false)
+  isLive Boolean @default(false)
+  
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("job_seekers")
+}
+
+model Team {
+  id          String   @id @default(uuid())
+  name        String
+  companyName String
+  
+  // Email domain for auto-join (e.g., "acme.com")
+  emailDomain String?  @unique
+  
+  // Subscription
+  plan        String   @default("free") // free, pro, enterprise
+  
+  // Relations
+  recruiters  Recruiter[]
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@map("teams")
+}
+
+model Recruiter {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  fullName  String
+  
+  // Team membership
+  teamId    String?
+  team      Team?    @relation(fields: [teamId], references: [id])
+  role      String   @default("member") // admin, member, viewer
+  
+  // Individual or team account
+  isTeamAccount Boolean @default(false)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("recruiters")
+}

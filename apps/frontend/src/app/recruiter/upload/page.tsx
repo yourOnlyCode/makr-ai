@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Upload, FileText, CheckCircle, XCircle } from 'lucide-react'
+import GradientOrbs from '@/components/GradientOrbs'
 
 export default function ResumeUpload() {
   const [files, setFiles] = useState<File[]>([])
@@ -51,7 +52,8 @@ export default function ResumeUpload() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50/30 via-white to-indigo-50/20 p-8">
+    <div className="relative min-h-screen bg-gradient-to-br from-blue-50/30 via-white to-indigo-50/20 p-8 overflow-hidden">
+      <GradientOrbs />
       <div className="max-w-4xl mx-auto">
         <h1 className="text-4xl font-semibold mb-2">Upload Resumes</h1>
         <p className="text-gray-600 mb-8">Import candidate resumes to start matching</p>
