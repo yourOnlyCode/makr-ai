@@ -1,0 +1,18 @@
+{
+  "name": "makr-ai",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces",
+    "build": "npm run build --workspaces",
+    "frontend": "npm run dev -w apps/frontend",
+    "backend": "npm run start:dev -w apps/backend"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}
